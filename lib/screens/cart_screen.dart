@@ -3,10 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/cart_providers.dart';
 import '../models/cart_item.dart';
 
-// ============================================================
 // CART SCREEN — layar utama aplikasi
 // ConsumerWidget agar bisa membaca Riverpod provider
-// ============================================================
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
 
@@ -44,9 +42,7 @@ class CartScreen extends ConsumerWidget {
     );
   }
 
-  // ============================================================
   // LAYOUT MOBILE: vertikal, checkout di bawah
-  // ============================================================
   Widget _buildMobileLayout(WidgetRef ref) {
     final items = ref.watch(cartProvider);
     final total = ref.watch(totalCartPrice);
@@ -61,9 +57,7 @@ class CartScreen extends ConsumerWidget {
     );
   }
 
-  // ============================================================
   // LAYOUT TABLET: berdampingan, kiri list - kanan checkout
-  // ============================================================
   Widget _buildTabletLayout(WidgetRef ref) {
     final items = ref.watch(cartProvider);
     final total = ref.watch(totalCartPrice);
@@ -87,9 +81,7 @@ class CartScreen extends ConsumerWidget {
   }
 }
 
-// ============================================================
 // WIDGET: Daftar Item Keranjang
-// ============================================================
 class _CartItemList extends StatelessWidget {
   final List<CartItem> items;
   final WidgetRef ref;
@@ -117,9 +109,7 @@ class _CartItemList extends StatelessWidget {
   }
 }
 
-// ============================================================
 // WIDGET: Kartu satu item
-// ============================================================
 class _CartItemCard extends StatelessWidget {
   final CartItem item;
   final WidgetRef ref;
@@ -228,9 +218,7 @@ class _CartItemCard extends StatelessWidget {
   }
 }
 
-// ============================================================
 // WIDGET: Tombol bulat + dan -
-// ============================================================
 class _CircleIconButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onPressed;
@@ -255,11 +243,9 @@ class _CircleIconButton extends StatelessWidget {
   }
 }
 
-// ============================================================
 // WIDGET: Panel Checkout
-// isMobile = true  → tampil di bawah layar (mobile)
-// isMobile = false → tampil di kolom kanan (tablet)
-// ============================================================
+// isMobile = true tampil di bawah layar (mobile)
+// isMobile = false tampil di kolom kanan (tablet)
 class _CheckoutPanel extends StatelessWidget {
   final double total;
   final bool isMobile;
